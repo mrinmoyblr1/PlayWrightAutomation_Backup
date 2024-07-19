@@ -104,7 +104,7 @@ test('UI Controls', async ({page})=>
         await page.locator('#username').fill(domain);
         
         
-        //await page.pause();
+        await page.pause();
 
     });
 
