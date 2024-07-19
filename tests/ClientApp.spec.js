@@ -19,5 +19,6 @@ test('Browser Context-Validating Error Login', async ({page})=>
 
     const titles = await page.locator(".card-body b").allTextContents();
     console.log(titles);
+    console.log(titles);
 
 });
