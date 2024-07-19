@@ -2,6 +2,10 @@ const {test, expect}=require('@playwright/test');
 
 test('Browser Context-Validating Error Login', async ({page})=>
 {
+
+    const productName="ZARA COAT 3";
+
+    const products=page.locator(".card-body");
     await page.goto("https://rahulshettyacademy.com/client");
     await page.locator("#userEmail").fill("mrinmoy.blr@gmail.com");
     await page.locator("#userPassword").fill("Anjali@12");
@@ -11,14 +15,26 @@ test('Browser Context-Validating Error Login', async ({page})=>
    await page.waitForLoadState('networkidle');
     // await page.locator(".card-body b").first().waitFor(); 
 
-    
-    // console.log("============");
     // const firstItam=await page.locator("card-body b").first().textContent();    
     // console.log(firstItam);
-    // console.log("============");
 
     const titles = await page.locator(".card-body b").allTextContents();
     console.log(titles);
-    console.log(titles);
+
+    const count=await products.count();
+    for(let i=0;i<count;i++)
+    {
+        if(await products.nth(i).locator("b").textContent()==productName)
+        {
+            console.log(await products.nth(i).locator("b").textContent());  // This is chain locator
+            await products.nth(i).locator("text='Add To Cart'").click();       // This is chain locator
+            break;
+        }
+    }
+
+    await page.locator("[routerlink*='cart']").click();
+
+    await page.pause();
+
 
 });
