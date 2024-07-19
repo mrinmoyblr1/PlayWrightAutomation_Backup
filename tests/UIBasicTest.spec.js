@@ -82,7 +82,7 @@ test('UI Controls', async ({page})=>
     
     });
 
-    test.only('Chield Windows Handling',async({browser})=>
+    test('Chield Windows Handling',async({browser})=>
     {
         const context=await browser.newContext();
         const page=await context.newPage();
@@ -104,7 +104,7 @@ test('UI Controls', async ({page})=>
         await page.locator('#username').fill(domain);
         
         
-        await page.pause();
+        //await page.pause();
         // New Commit 001
 
     });

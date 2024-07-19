@@ -1,5 +1,6 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
+const { trace } = require('console');
 
 const config= {
   testDir: './tests',
@@ -15,8 +16,9 @@ const config= {
 
   use: {
     browserName: 'chromium',
-    headless : false
-
+    headless : false,
+    screenshot: 'on',
+    trace: 'on'
   }
 };
 
