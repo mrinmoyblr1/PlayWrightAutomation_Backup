@@ -18,7 +18,8 @@ const config= {
     browserName: 'chromium',
     headless : false,
     screenshot: 'on',
-    trace: 'on'
+    trace: 'retain-on-failure',
+
   }
 };
 
