@@ -2,12 +2,11 @@ const {test, expect}=require('@playwright/test');
 
 test('Browser Context-Validating Error Login', async ({page})=>
 {
-
+    const email="mrinmoy.blr@gmail.com";
     const productName="ZARA COAT 3";
-
     const products=page.locator(".card-body");
     await page.goto("https://rahulshettyacademy.com/client");
-    await page.locator("#userEmail").fill("mrinmoy.blr@gmail.com");
+    await page.locator("#userEmail").fill(email);
     await page.locator("#userPassword").fill("Anjali@12");
     await page.locator("[value='Login']").click();
 
@@ -37,15 +36,31 @@ test('Browser Context-Validating Error Login', async ({page})=>
     const bool=await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
     expect(bool).toBeTruthy();
     await page.locator("text=Checkout").click();
+    await page.locator("[placeholder*='Country']").pressSequentially("ind");
+
+    const dropdown=page.locator(".ta-results");
+    await dropdown.waitFor();
+    const optinsCount=await dropdown.locator("button").count();
+
+    for(let i=0;i<optinsCount;++i){
+        const text=await dropdown.locator("button").nth(i).textContent();
+        if(text==" India"){
+            await dropdown.locator("button").nth(i).click();
+            break;
+        }
+    }
+
+    expect(await page.locator(".user__name [type='text']").first()).toHaveText(email);
+    await page.locator(".action__submit").click();
+
+    await page.locator(".hero-primary").waitFor();
+    expect(await page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
+    const orderID=await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
+    console.log(orderID);
 
 
     
     await page.pause();
-
-
-
-
-    
 
 
 });
