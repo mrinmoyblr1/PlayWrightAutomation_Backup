@@ -74,9 +74,9 @@ test('Browser Context-Validating Error Login', async ({page})=>
         }
     }
 
-    const ordrrIDDetails=await page.locator("col-text -main").textContent();
+    const ordrrIDDetails=await page.locator(".col-text").textContent();
     expect(orderID.includes(ordrrIDDetails)).toBeTruthy();
-    await page.pause();
+    //await page.pause();
 
 
 });
