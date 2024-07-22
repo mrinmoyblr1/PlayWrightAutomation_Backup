@@ -58,8 +58,24 @@ test('Browser Context-Validating Error Login', async ({page})=>
     const orderID=await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
     console.log(orderID);
 
+    //await page.locator("text='  ORDERS'").click();
+    await page.locator("button[routerlink*='myorders']").click();
+    await page.locator("tbody").waitFor();
+    const rowa=await page.locator("tbody tr");
+    const totalOrder=await rowa.count();
+    console.log(await rowa.count());
 
-    
+    for(let i=0;i<totalOrder;++i){
+        const rowOrderID=await rowa.nth(i).locator("th").textContent();
+        if(orderID.includes(rowOrderID)){
+            //await rowa.nth(i).locator("text='View'").click();
+            await rowa.nth(i).locator("button").first().click();
+            break;
+        }
+    }
+
+    const ordrrIDDetails=await page.locator("col-text -main").textContent();
+    expect(orderID.includes(ordrrIDDetails)).toBeTruthy();
     await page.pause();
 
 
