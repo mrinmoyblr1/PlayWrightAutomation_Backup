@@ -1,7 +1,7 @@
 const {test, expect,request}=require('@playwright/test');
 const loginPayLoad={userEmail:"mrinmoy.blr@gmail.com",userPassword:"Anjali@12"};  //this is JavaScript Object
 
-
+let token;
 
 test.beforeAll(  async()=>
 {
@@ -12,42 +12,42 @@ test.beforeAll(  async()=>
             data:loginPayLoad
         })
         expect((await loginResponse).ok()).toBeTruthy();
-        const loginResponseJson=loginResponse.json();
-        const token=loginResponseJson.token;
+        const loginResponseJson=await loginResponse.json();
+        token=loginResponseJson.token;
+        const message=loginResponseJson.message;
+        const userId=loginResponseJson.userId;
 
-
-
+        console.log(token);
+        console.log(message);
+        console.log(userId);
 });
 
 test.beforeEach( ()=>
 {
 
-
-
 });
-
-
-
-
-
 
 test('Client App Login', async ({page})=>
 {
-    const email="mrinmoy.blr@gmail.com";
-    const productName="ZARA COAT 3";
-    const products=page.locator(".card-body");
-    await page.goto("https://rahulshettyacademy.com/client");
-    await page.locator("#userEmail").fill(email);
-    await page.locator("#userPassword").fill("Anjali@12");
-    await page.locator("[value='Login']").click();
+    page.addInitScript(
+        value => { window.localStorage.setItem('token',value)}, 
+        token);
+        
+//     await page.locator("#userEmail").fill(email);
+//     await page.locator("#userPassword").fill("Anjali@12");
+//     await page.locator("[value='Login']").click();
 
-    // two wait mechanisms
-   await page.waitForLoadState('networkidle');
+//     // two wait mechanisms
+//    await page.waitForLoadState('networkidle');
     // await page.locator(".card-body b").first().waitFor(); 
 
     // const firstItam=await page.locator("card-body b").first().textContent();    
     // console.log(firstItam);
 
+    const email="mrinmoy.blr@gmail.com";
+    const productName="ZARA COAT 3";
+    await page.goto("https://rahulshettyacademy.com/client");
+    const products=page.locator(".card-body");
     const titles = await page.locator(".card-body b").allTextContents();
     console.log(titles);
 
