@@ -1,7 +1,19 @@
-const {test, expect}=require('@playwright/test');
+const {test, expect,request}=require('@playwright/test');
+const loginPayLoad={userEmail:"mrinmoy.blr@gmail.com",userPassword:"Anjali@12"};  //this is JavaScript Object
 
-test.beforeAll(  ()=>
+
+
+test.beforeAll(  async()=>
 {
+
+    const apiContext=await request.newContext();
+    const loginResponse=await apiContext.post("https://rahulshettyacademy.com/api/ecom/auth/login",
+        {
+            data:loginPayLoad
+        })
+        expect((await loginResponse).ok()).toBeTruthy();
+        const loginResponseJson=loginResponse.json();
+        const token=loginResponseJson.token;
 
 
 
