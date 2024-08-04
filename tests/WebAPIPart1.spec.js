@@ -1,59 +1,26 @@
 const {test, expect,request}=require('@playwright/test');
+const {APIUtils}=require('./utils/APIUtils');
 const loginPayLoad={userEmail:"mrinmoy.blr@gmail.com",userPassword:"Anjali@12"};  //this is JavaScript Object
 const orderPayload={orders:[{country:"India",productOrderedId:"6581ca399fd99c85e8ee7f45"}]};
-
 
 let token;
 let orderID;
 
 test.beforeAll(  async()=>
 {
-
     const apiContext=await request.newContext();
-    const loginResponse=await apiContext.post("https://rahulshettyacademy.com/api/ecom/auth/login",
-        {
-            data:loginPayLoad
-        })
-
-        
-        expect((await loginResponse).ok()).toBeTruthy();
-        const loginResponseJson=await loginResponse.json();
-        token=loginResponseJson.token;
-        const message=loginResponseJson.message;
-        const userId=loginResponseJson.userId;
-
-        console.log(token);
-        console.log(message);
-        console.log(userId);
-
-        //
-
-        const orderResponse=await apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
-            {
-                data:orderPayload,
-                headers:{ 'authorization':token,
-                    'content-type':'application/json'
-                }
-            }
-        )
-
-        const orderResponseJson=await orderResponse.json();
-        await console.log(orderResponseJson);
-        orderID=await orderResponseJson.orders[0];
-        console.log(orderID);
-
+    const apiUtils=new APIUtils(apiContext,loginPayLoad);
+    apiUtils.createOrder(orderPayload);
 });
 
-test.beforeEach( ()=>
-{
 
-});
+
+
+
 
 
 //====================
-
-
-test('Client App Login', async ({page})=>
+test('Place the Order', async ({page})=>
 {
     //Like below we can set the cookies (token) to browser’s local storage.
     page.addInitScript(
