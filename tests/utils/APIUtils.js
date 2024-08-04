@@ -25,6 +25,8 @@ class APIUtils
     async createOrder(orderPayload)
     {
         let response={};
+        response.token=await this.getToken();
+
         const orderResponse=await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
             {
                 data:orderPayload,
@@ -36,9 +38,10 @@ class APIUtils
 
         const orderResponseJson=await orderResponse.json();
         await console.log(orderResponseJson);
-        orderID=await orderResponseJson.orders[0];
+        const orderID=await orderResponseJson.orders[0];
         console.log(orderID);
-        return orderID;
+        response.orderID=orderID;
+        return response;
     }
 }
 
