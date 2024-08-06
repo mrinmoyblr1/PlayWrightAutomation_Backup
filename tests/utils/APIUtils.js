@@ -13,7 +13,7 @@ class APIUtils
                 data:this.loginPayLoad
             })
             const loginResponseJson=await loginResponse.json();
-            token=loginResponseJson.token;
+            const token=loginResponseJson.token;
             const message=loginResponseJson.message;
             const userId=loginResponseJson.userId;    
             console.log(token);
@@ -30,7 +30,7 @@ class APIUtils
         const orderResponse=await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
             {
                 data:orderPayload,
-                headers:{ 'authorization':this.getToken(),
+                headers:{ 'authorization':response.token,
                     'content-type':'application/json'
                 }
             }

@@ -9,7 +9,8 @@ test.beforeAll(  async()=>
 {
     const apiContext=await request.newContext();
     const apiUtils=new APIUtils(apiContext,loginPayLoad);
-    response=apiUtils.createOrder(orderPayload);
+    response=await apiUtils.createOrder(orderPayload);
+    console.log("=======dddd=======");
 });
 
 
@@ -17,11 +18,12 @@ test.beforeAll(  async()=>
 //====================
 test('Place the Order', async ({page})=>
 {
-
     //Like below we can set the cookies (token) to browser’s local storage.
     page.addInitScript(
         value => { window.localStorage.setItem('token',value)}, 
         response.token);
+
+
     await page.goto("https://rahulshettyacademy.com/client");
     await page.locator("button[routerlink*='myorders']").click();
     await page.locator("tbody").waitFor();
