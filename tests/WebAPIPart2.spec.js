@@ -18,7 +18,7 @@ test.beforeAll( async({browser})=>
 
 
 
-test('Browser Context-Validating Error Login', async ({})=>
+test('Test Case 1', async ({})=>
 {
     const email="mrinmoy.blr@gmail.com";
     const productName="ZARA COAT 3";
@@ -92,3 +92,21 @@ test('Browser Context-Validating Error Login', async ({})=>
 
 
 });
+
+
+
+// ================== 2nd Test
+
+test('Test Case 2', async ({})=>
+    {
+        const email="";
+        const productName="ZARA COAT 3";    
+        const page=await webContext.newPage();
+        await page.goto("https://rahulshettyacademy.com/client");
+        await page.waitForLoadState('networkidle');    
+        const products=page.locator(".card-body");
+        const titles = await page.locator(".card-body b").allTextContents();
+        console.log(titles);
+    
+    });
+    
