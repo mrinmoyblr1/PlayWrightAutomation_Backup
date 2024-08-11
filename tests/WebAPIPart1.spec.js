@@ -10,7 +10,6 @@ test.beforeAll(  async()=>
     const apiContext=await request.newContext();
     const apiUtils=new APIUtils(apiContext,loginPayLoad);
     response=await apiUtils.createOrder(orderPayload);
-    console.log("=======dddd=======");
 });
 
 

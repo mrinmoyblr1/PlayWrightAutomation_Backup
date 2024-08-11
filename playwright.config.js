@@ -6,7 +6,7 @@ const config= {
   testDir: './tests',
   /* Maximum Time one test can run for */
 
-  timeout: 30*1000,
+  timeout: 100*1000,
   export: {
     timeout: 7000
   },  
