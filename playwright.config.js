@@ -19,7 +19,7 @@ const config= {
     headless : false,
     screenshot: 'on',
     //trace: 'retain-on-failure',
-    race: 'on',
+    trace: 'on',
 
   }
 };
