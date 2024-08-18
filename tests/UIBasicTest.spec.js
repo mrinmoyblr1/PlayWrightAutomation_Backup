@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { request } = require('http');
 const { text } = require('stream/consumers');
 
 test('Context PlayWright Test', async ({ browser }) => {
@@ -6,18 +7,27 @@ test('Context PlayWright Test', async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto("https://apple.com");
+    await page.pause();
     console.log(await page.title());
 
 });
 
-test('Page PlayWright Test', async ({ page }) => {
+test.only('Browser Context-Validating Error Login', async ({ browser }) => {
+    const context=await browser.newContext();
+    const page=await context.newPage();
+    //await page.route('**/*.css', route => route.abort());
+    //await page.route('**/*.{jpg,jpeg,png}', route => route.abort());
     const userName = page.locator('#username');
     const password = page.locator("[type='password']");
     const signIn = page.locator('#signInBtn');
     const cardTitles = page.locator(".card-body a");
 
+    page.on('request',request=>console.log(request.url()));
+    page.on('response',response=>console.log(response.url(), response.status()));
 
-    await page.goto("https://rahulshettyacademy.com/loginpagePractise/#");
+
+
+    await page.goto("https://rahulshettyacademy.com/loginpagePractise/#");    
     console.log(await page.title());
     //await expect(page).toHaveTitle("Google");
 
@@ -31,7 +41,6 @@ test('Page PlayWright Test', async ({ page }) => {
 
     // wait untill this locator is showen in this page
     console.log(await page.locator("[style*='block']").textContent());
-
     await expect(page.locator("[style*='block']")).toContainText('Incorrect');
 
     await userName.fill(""); // It will delete the pre exist values from the Text Box
@@ -44,6 +53,7 @@ test('Page PlayWright Test', async ({ page }) => {
     //console.log(await cardTitles.first().textContent());
     //console.log(await cardTitles.nth(1).textContent());
     //console.log(await cardTitles.last().textContent());
+    await page.pause();
     const allTitle = await cardTitles.allTextContents();    // allTextContents() will not wait for any loading but textContent() will wait 
     console.log(allTitle);
 
