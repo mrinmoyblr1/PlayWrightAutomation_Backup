@@ -32,7 +32,7 @@ async function readExcel(worksheet, searchText) {
 //writeExcelTest("Mango", 999, { rowChange: 1, colChange: 2 }, "/Users/mrinmoy/Documents-Local/Documents/Development/ExcelJSUtil/excelDownloadTest.xlsx");
 
 
-test('Backup Upload Download Excel validation', async ({ page }) => {
+test.only('Backup Upload Download Excel validation', async ({ page }) => {
     const textSearch = "Mango";
     const updateValue='351';
     await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
@@ -51,21 +51,21 @@ test('Backup Upload Download Excel validation', async ({ page }) => {
 });
 
 
-test.only('Upload download excel validation',async ({page})=>
-    {
-      const textSearch = 'Mango';
-      const updateValue = '350';
-      await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
-      const downloadPromise = page.waitForEvent('download');
-      await page.getByRole('button',{name:'Download'}).click();
-      await downloadPromise;
-      writeExcelTest(textSearch,updateValue,{rowChange:0,colChange:2},"/Users/mrinmoy/downloads/download.xlsx");
-      await page.locator("#fileinput").click();
-      await page.locator("#fileinput").setInputFiles("/Users/mrinmoy/downloads/download.xlsx");
-      const textlocator = page.getByText(textSearch);
-      const desiredRow = await page.getByRole('row').filter({has :textlocator });
-      await expect(desiredRow.locator("#cell-4-undefined")).toContainText(updateValue);
-     })
+// test('Upload download excel validation',async ({page})=>
+//     {
+//       const textSearch = 'Mango';
+//       const updateValue = '350';
+//       await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
+//       const downloadPromise = page.waitForEvent('download');
+//       await page.getByRole('button',{name:'Download'}).click();
+//       await downloadPromise;
+//       writeExcelTest(textSearch,updateValue,{rowChange:0,colChange:2},"/Users/mrinmoy/downloads/download.xlsx");
+//       await page.locator("#fileinput").click();
+//       await page.locator("#fileinput").setInputFiles("/Users/mrinmoy/downloads/download.xlsx");
+//       const textlocator = page.getByText(textSearch);
+//       const desiredRow = await page.getByRole('row').filter({has :textlocator });
+//       await expect(desiredRow.locator("#cell-4-undefined")).toContainText(updateValue);
+//      });
 
 
 
