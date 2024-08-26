@@ -34,17 +34,14 @@ async function readExcel(worksheet, searchText) {
 
 test.only('Backup Upload Download Excel validation', async ({ page }) => {
     const textSearch = "Mango";
-    const updateValue='351';
+    const updateValue='350';
     await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
     const downloadPromise = page.waitForEvent('download');
-    console.log("============11==========");
     await page.getByRole('button', { name: 'Download' }).click();
     await downloadPromise;  // Here it will wait till the promise is resolved.
-    console.log("============22==========");
     writeExcelTest(textSearch, updateValue, { rowChange: 1, colChange: 2 }, "/Users/mrinmoy/Downloads/download.xlsx");
     await page.locator("#fileinput").click();
     await page.locator("#fileinput").setInputFiles("/Users/mrinmoy/Downloads/download.xlsx");
-
     const textLocator = page.getByText(textSearch);
     const desiredRow = await page.getByRole("row").filter({ has: textLocator });
     await expect(desiredRow.locator("#cell-4-undefined")).toContainText(updateValue);
