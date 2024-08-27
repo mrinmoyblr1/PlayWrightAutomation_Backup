@@ -7,8 +7,8 @@ test('Client App Login', async ({ page }) => {
     const userName = "mrinmoy.blr@gmail.com";
     const password = "Anjali@12";
     const productName = "ZARA COAT 3";
-    const products = page.locator(".card-body");
-    await page.goto("https://rahulshettyacademy.com/client");
+    //const products = page.locator(".card-body");
+    //await page.goto("https://rahulshettyacademy.com/client");
 
     const loginPage = new LoginPage(page);
     await loginPage.goTo();
