@@ -25,6 +25,9 @@ class POManager {
     getDashboardPage() {
         return this.dashboardPage;
     }
+    getCartPage() {
+        return this.cartPage;
+    }
     getOrdersHistoryPage() {
         return this.ordersHistoryPage;
     }
