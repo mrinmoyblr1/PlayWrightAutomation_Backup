@@ -4,14 +4,18 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test tests/WebAPIPart1.spec.js --headed"
+    "regression": "npx playwright test",
+    "webTests": "npx playwright test tests --grep @Web",
+    "APITests": "npx playwright test tests --grep @API",
+    "SafariNewConfig": "npx playwright test tests --config playwright.config1.js --project=safari"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.45.2",
-    "@types/node": "^20.9.0"
+    "@playwright/test": "^1.46.1",
+    "@types/node": "^20.9.0",
+    "allure-playwright": "3.0.0-beta.11"
   },
   "dependencies": {
     "exceljs": "^4.4.0"
