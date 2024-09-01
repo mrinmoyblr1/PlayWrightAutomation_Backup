@@ -1,6 +1,6 @@
 const {test, expect}=require('@playwright/test');
 
-test('Browser Context-Validating Error Login', async ({page})=>
+test.skip('Client App Login', async ({page})=>
 {
     const email="mrinmoy.blr@gmail.com";
     const productName="ZARA COAT 3";

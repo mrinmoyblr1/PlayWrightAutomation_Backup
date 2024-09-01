@@ -43,7 +43,7 @@ const config = {
         video: 'retain-on-failure',
         trace: 'on',
         //...devices['iPad Pro 11 landscape'],
-        //viewport: { width: 1720, height: 1720 }
+        //viewport: { width: 2660, height: 1440 }
       }
     }
   ]

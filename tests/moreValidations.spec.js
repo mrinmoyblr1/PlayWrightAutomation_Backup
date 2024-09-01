@@ -1,5 +1,8 @@
 const { test, expect } = require('@playwright/test')
 
+//test.describe.configure({mode:'parallel'});
+test.describe.configure({ mode: 'serial' });
+
 test("Popup validation", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
     // await page.goto("https://google.com");
@@ -18,12 +21,8 @@ test("Popup validation", async ({ page }) => {
     await framesPage.locator("li a[href*='lifetime-access']:visible").click();
     const textCheck = await framesPage.locator(".text h2").textContent();
     await console.log(textCheck.split(" ")[1]);
-
-    //await page.pause();
-
 })
 
-/*
 test("Screenshot & Visual Comparison", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
     await expect(page.locator("#displayed-text")).toBeVisible();
@@ -35,9 +34,9 @@ test("Screenshot & Visual Comparison", async ({ page }) => {
     //await page.locator("#confirmbtn").click();
 })
 
-test.only("Visual Testing using Playwright", async ({ page }) => {
-    await page.goto("https://google.com/");
-    expect(await page.screenshot({ path: 'Screenshot.png' })).toMatchSnapshot('landing.png');
-})
+// test("Visual Testing using Playwright", async ({ page }) => {
+//     await page.goto("https://google.com/");
+//     expect(await page.screenshot({ path: 'Screenshot.png' })).toMatchSnapshot('landing.png');
+// })
 
-*/
+
