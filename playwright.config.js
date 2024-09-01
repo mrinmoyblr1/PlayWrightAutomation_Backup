@@ -5,7 +5,7 @@ const { trace } = require('console');
 const config = {
   testDir: './tests',
   retries: 1,
-  /* Maximum Time one test can run for */
+  // Maximum Time one test can run for
 
   timeout: 100 * 1000,
   export: {
