@@ -7,12 +7,12 @@ test('Context PlayWright Test', async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto("https://apple.com");
-    await page.pause();
+    //await page.pause();
     console.log(await page.title());
 
 });
 
-test('Browser Context-Validating Error Login', async ({ browser }) => {
+test('@Web Browser Context-Validating Error Login', async ({ browser }) => {
     const context=await browser.newContext();
     const page=await context.newPage();
     //await page.route('**/*.css', route => route.abort());
@@ -60,7 +60,7 @@ test('Browser Context-Validating Error Login', async ({ browser }) => {
 });
 
 
-test('UI Controls', async ({ page }) => {
+test('@Web UI Controls', async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/#");
     const userName = page.locator('#username');
     //const password=page.locator("[type='password']");

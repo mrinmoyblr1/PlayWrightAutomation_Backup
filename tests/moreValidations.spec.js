@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test')
 //test.describe.configure({mode:'parallel'});
 test.describe.configure({ mode: 'serial' });
 
-test("Popup validation", async ({ page }) => {
+test("@Web Popup validation", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
     // await page.goto("https://google.com");
     // await page.goBack();

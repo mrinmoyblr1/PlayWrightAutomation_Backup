@@ -81,17 +81,10 @@ test('Test Case 1', async ({ }) => {
 
     const ordrrIDDetails = await page.locator(".col-text").textContent();
     expect(orderID.includes(ordrrIDDetails)).toBeTruthy();
-    //await page.pause();
-    // Mrinmoy Biswas
-
-
 });
 
-
-
 // ================== 2nd Test
-
-test('Test Case 2', async ({ }) => {
+test('@API Test Case 2', async ({ }) => {
     const email = "";
     const productName = "ZARA COAT 3";
     const page = await webContext.newPage();

@@ -15,7 +15,7 @@ test.beforeAll(  async()=>
 
 
 //====================
-test('Place the Order', async ({page})=>
+test('@API Place the Order', async ({page})=>
 {
     //Like below we can set the cookies (token) to browser’s local storage.
     page.addInitScript(

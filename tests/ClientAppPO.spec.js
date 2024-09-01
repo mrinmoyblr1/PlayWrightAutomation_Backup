@@ -4,7 +4,7 @@ const { POManager } = require('../pageObjects/POManager');
 const dataset = JSON.parse(JSON.stringify(require('../utils/placeorderTestData.json')));
 
 for (const data of dataset) {
-    test(`Client App Login for ${data.productName}`, async ({ page }) => {
+    test(`@Web Client App Login for ${data.productName}`, async ({ page }) => {
         const poManager = new POManager(page);
         const loginPage = poManager.getLoginPage();
         await loginPage.goTo();
