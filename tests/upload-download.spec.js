@@ -32,7 +32,7 @@ async function readExcel(worksheet, searchText) {
 //writeExcelTest("Mango", 999, { rowChange: 1, colChange: 2 }, "/Users/mrinmoy/Documents-Local/Documents/Development/ExcelJSUtil/excelDownloadTest.xlsx");
 
 
-test.only('Backup Upload Download Excel validation', async ({ page }) => {
+test('Backup Upload Download Excel validation', async ({ page }) => {
     const textSearch = "Mango";
     const updateValue='350';
     await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");

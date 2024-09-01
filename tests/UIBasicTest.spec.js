@@ -12,7 +12,7 @@ test('Context PlayWright Test', async ({ browser }) => {
 
 });
 
-test.only('Browser Context-Validating Error Login', async ({ browser }) => {
+test('Browser Context-Validating Error Login', async ({ browser }) => {
     const context=await browser.newContext();
     const page=await context.newPage();
     //await page.route('**/*.css', route => route.abort());
@@ -53,7 +53,7 @@ test.only('Browser Context-Validating Error Login', async ({ browser }) => {
     //console.log(await cardTitles.first().textContent());
     //console.log(await cardTitles.nth(1).textContent());
     //console.log(await cardTitles.last().textContent());
-    await page.pause();
+    //await page.pause();
     const allTitle = await cardTitles.allTextContents();    // allTextContents() will not wait for any loading but textContent() will wait 
     console.log(allTitle);
 

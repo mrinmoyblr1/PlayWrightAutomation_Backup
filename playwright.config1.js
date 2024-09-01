@@ -6,7 +6,8 @@ const { permission } = require('process');
 const config = {
   testDir: './tests',
   retries: 1,   // It will retry the failed test cases once
-  /* Maximum Time one test can run for */
+  workers: 10,
+  //Maximum Time one test can run for
 
   timeout: 100 * 1000,
   export: {
@@ -42,7 +43,7 @@ const config = {
         video: 'retain-on-failure',
         trace: 'on',
         //...devices['iPad Pro 11 landscape'],
-        viewport: { width: 1720, height: 1720 }
+        //viewport: { width: 1720, height: 1720 }
       }
     }
   ]

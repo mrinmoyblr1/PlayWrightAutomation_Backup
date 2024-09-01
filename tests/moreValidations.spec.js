@@ -19,11 +19,11 @@ test("Popup validation", async ({ page }) => {
     const textCheck = await framesPage.locator(".text h2").textContent();
     await console.log(textCheck.split(" ")[1]);
 
-    await page.pause();
+    //await page.pause();
 
 })
 
-
+/*
 test("Screenshot & Visual Comparison", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
     await expect(page.locator("#displayed-text")).toBeVisible();
@@ -39,3 +39,5 @@ test.only("Visual Testing using Playwright", async ({ page }) => {
     await page.goto("https://google.com/");
     expect(await page.screenshot({ path: 'Screenshot.png' })).toMatchSnapshot('landing.png');
 })
+
+*/
