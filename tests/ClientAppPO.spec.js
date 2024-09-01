@@ -40,6 +40,7 @@ customtest(`Client App Login`, async ({ page, testDataForOrder }) => {
     const cartPage = poManager.getCartPage();
     await cartPage.VerifyProductIsDisplayed(testDataForOrder.productName);
     await cartPage.Checkout();
+    await console.log("Biswas");
 });
 
 
