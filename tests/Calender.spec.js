@@ -21,8 +21,7 @@ test('Calender validations', async ({page})=>
     for(let index=0;index<inputs.length; index++)
     {
         const value=inputs[index].getAttributes("value")
-        expect(value).toEqual(expectedList[index]);        
-
+        expect(value).toEqual(expectedList[index]);
     }
 
 
@@ -32,6 +31,7 @@ test('Calender validations', async ({page})=>
 
     // await page.getByText("June").click();
     // await page.getByText("6").click();
+    // This is test
 
 
 
