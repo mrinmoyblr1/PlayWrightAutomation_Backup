@@ -29,7 +29,7 @@ for (const data of dataset) {
 
 
 
-customtest.only(`Client App Login`, async ({ page, testDataForOrder }) => {
+customtest(`Client App Login`, async ({ page, testDataForOrder }) => {
     const poManager = new POManager(page);
     const loginPage = poManager.getLoginPage();
     await loginPage.goTo();
