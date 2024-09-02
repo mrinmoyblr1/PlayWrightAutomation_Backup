@@ -9,7 +9,7 @@ const config = {
 
   timeout: 100 * 1000,
   export: {
-    timeout: 9000
+    timeout: 7000
   },
 
 
