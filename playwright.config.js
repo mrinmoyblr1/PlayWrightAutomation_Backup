@@ -12,7 +12,6 @@ const config = {
     timeout: 7000
   },
 
-
   reporter: 'html',
 
   use: {

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test')
 
-//test.describe.configure({mode:'parallel'});
-test.describe.configure({ mode: 'serial' });
+test.describe.configure({mode:'parallel'});
+//test.describe.configure({ mode: 'serial' });
 
 test("@Web Popup validation", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");

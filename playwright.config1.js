@@ -6,7 +6,7 @@ const { permission } = require('process');
 const config = {
   testDir: './tests',
   retries: 1,   // It will retry the failed test cases once
-  workers: 10,
+  workers: 15,
   //Maximum Time one test can run for
 
   timeout: 100 * 1000,
