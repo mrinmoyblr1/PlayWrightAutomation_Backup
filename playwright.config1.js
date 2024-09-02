@@ -21,7 +21,7 @@ const config = {
       name: 'safari',
       use: {
         browserName: 'webkit',
-        headless: false,
+        headless: true,
         screenshot: 'on',  //'only-on-failure'
         //trace: 'retain-on-failure',
         video: 'retain-on-failure',
@@ -37,7 +37,7 @@ const config = {
       name: 'chrome',
       use: {
         browserName: 'chromium',
-        headless: false,
+        headless: true,
         screenshot: 'on',  //'only-on-failure'
         //trace: 'retain-on-failure',
         video: 'retain-on-failure',
