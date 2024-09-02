@@ -1,3 +1,5 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+
 let message1: string = "Hello";
 message1 = "bye";
 console.log(message1);
@@ -22,7 +24,10 @@ let user: { name: string, age: number, location: string } = { name: "Bob", age: 
 user.location = "DE";
 
 class CartPage {
-    constructor(page) {
+    page: Page;
+    cartProducts: Locator;
+
+    constructor(page: any) {
         this.page = page;
         this.cartProducts = page.locator("div li").first();
         this.productsText = page.locator(".card-body b");
@@ -32,18 +37,6 @@ class CartPage {
 
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
