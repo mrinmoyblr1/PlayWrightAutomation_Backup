@@ -15,7 +15,8 @@
   "devDependencies": {
     "@playwright/test": "^1.46.1",
     "@types/node": "^20.9.0",
-    "allure-playwright": "3.0.0-beta.11"
+    "allure-playwright": "3.0.0-beta.11",
+    "typescript": "^5.5.4"
   },
   "dependencies": {
     "exceljs": "^4.4.0"
