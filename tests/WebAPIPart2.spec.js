@@ -83,7 +83,7 @@ test('Test Case 1', async ({ }) => {
     expect(orderID.includes(ordrrIDDetails)).toBeTruthy();
 });
 
-// ================== 2nd Test
+// ================== 2nd Test New Test 001
 test('@API Test Case 2', async ({ }) => {
     const email = "";
     const productName = "ZARA COAT 3";
