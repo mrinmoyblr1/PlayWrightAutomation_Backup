@@ -16,13 +16,9 @@ for (const data of dataset) {
         const cartPage = poManager.getCartPage();
         await cartPage.VerifyProductIsDisplayed(data.productName);
         await cartPage.Checkout();
-
         const ordersReviewPage = poManager.getOrdersReviewPage();
         await ordersReviewPage.searchCountryAndSelect("ind", "India");
         let orderId: any;
-
-
-
         orderId = await ordersReviewPage.SubmitAndGetOrderId();
         console.log(orderId);
         await dashboardPage.navigateToOrders();
@@ -31,8 +27,6 @@ for (const data of dataset) {
         expect(orderId.includes(await ordersHistoryPage.getOrderId())).toBeTruthy();
     });
 }
-
-
 
 customTest(`Client App Login`, async ({ page, testDataForOrder }) => {
     const poManager = new POManager(page);
