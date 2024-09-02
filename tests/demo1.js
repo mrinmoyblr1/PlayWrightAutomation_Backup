@@ -8,3 +8,13 @@ var numbers1 = [1, 2, 3];
 var data = "This could be any data type";
 data = 42;
 data = "New String";
+console.log(data);
+function add(a, b) {
+    return a + b;
+}
+add(3, 4);
+console.log(add(3, 4));
+var user = { name: "Bob", age: 34, location: "NJ" };
+user.location = "DE";
+
+
