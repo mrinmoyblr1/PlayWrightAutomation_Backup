@@ -9,9 +9,15 @@ for (const data of dataset) {
         const loginPage = poManager.getLoginPage();
         await loginPage.goTo();
         await loginPage.validLogin(data.userName, data.password);
+
+
+
         const dashboardPage = poManager.getDashboardPage();
         await dashboardPage.searchProductAddCart(data.productName);
         await dashboardPage.navigateToCart();
+
+
+
         const cartPage = poManager.getCartPage();
         await cartPage.VerifyProductIsDisplayed(data.productName);
         await cartPage.Checkout();
@@ -20,6 +26,8 @@ for (const data of dataset) {
         await ordersReviewPage.searchCountryAndSelect("ind", "India");
         const orderId = await ordersReviewPage.SubmitAndGetOrderId();
         console.log(orderId);
+
+        
         await dashboardPage.navigateToOrders();
         const ordersHistoryPage = poManager.getOrdersHistoryPage();
         await ordersHistoryPage.searchOrderAndSelect(orderId);
