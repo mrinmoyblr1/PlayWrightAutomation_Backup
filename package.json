@@ -19,6 +19,7 @@
     "typescript": "^5.5.4"
   },
   "dependencies": {
+    "@cucumber/cucumber": "^10.9.0",
     "exceljs": "^4.4.0"
   }
 }
