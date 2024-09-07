@@ -16,7 +16,7 @@ const config = {
 
   use: {
     browserName: 'chromium',
-    headless: true,
+    headless: false,
     screenshot: 'on',  //'only-on-failure'
     //trace: 'retain-on-failure',
     trace: 'on',

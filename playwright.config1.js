@@ -21,7 +21,7 @@ const config = {
       name: 'safari',
       use: {
         browserName: 'webkit',
-        headless: true,
+        headless: false,
         screenshot: 'on',  //'only-on-failure'
         //trace: 'retain-on-failure',
         video: 'retain-on-failure',

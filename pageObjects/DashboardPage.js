@@ -8,6 +8,7 @@ class DashboardPage {
     }
 
     async searchProductAddCart(productName) {
+        await console.log("Check Point 001");
         const titles = await this.productsText.allTextContents();
         console.log(titles);
         const count = await this.products.count();
