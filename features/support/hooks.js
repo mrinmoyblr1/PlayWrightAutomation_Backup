@@ -3,8 +3,7 @@ const playwright = require('@playwright/test');
 const { POManager } = require('../../pageObjects/POManager');
 const path = require("path");
 
-Before(async function () {
-
+Before({tags:"@Validation or @Regression"},async function () {
     const browser = await playwright.chromium.launch({
         headless: false
     });
@@ -19,7 +18,7 @@ BeforeStep(function () {
 
 AfterStep(function ({ result }) {
     if (result.status === Status.FAILED) {
-        this.page.screenshot({ path: 'screenshots1.png' });
+        this.page.screenshot({ path: 'SS100.png' });
     }
     console.log("I will be executing AFTER each Step....");
 });
