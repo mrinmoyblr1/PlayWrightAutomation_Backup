@@ -1,0 +1,110 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "ecommerce-validations;placing-the-order",
+        "keyword": "Scenario",
+        "line": 4,
+        "name": "Placing the Order",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 704983375
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "Login to Ecommerce application with \"mrinmoy.blr@gmail.com\" and \"Anjali@12\"",
+            "match": {
+              "location": "features/step_definitions/steps.js:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7685772875
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "Add \"ZARA COAT 3\" to Cart",
+            "match": {
+              "location": "features/step_definitions/steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1993270207
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 7,
+            "name": "Verify \"ZARA COAT 3\" is displayed in Cart",
+            "match": {
+              "location": "features/step_definitions/steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 335646705
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "Enter valid details and Place the Order",
+            "match": {
+              "location": "features/step_definitions/steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1528675000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "Verify Order is present in the Order History Page",
+            "match": {
+              "location": "features/step_definitions/steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 635768708
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 63000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@Regression",
+            "line": 3
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "ecommerce-validations",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Ecommerce validations",
+    "tags": [],
+    "uri": "features/Ecommerce.feature"
+  }
+]

@@ -7,7 +7,8 @@
     "regression": "npx playwright test",
     "webTests": "npx playwright test tests --grep @Web",
     "APITests": "npx playwright test tests --grep @API",
-    "SafariNewConfig": "npx playwright test tests --config playwright.config1.js --project=safari"
+    "SafariNewConfig": "npx playwright test tests --config playwright.config1.js --project=safari",
+    "CucumberRegression": "npx cucumber-js --parallel 10 --tags '@Regression' --retry 1 --exit --format json:cucumber-report.json"
   },
   "keywords": [],
   "author": "",
