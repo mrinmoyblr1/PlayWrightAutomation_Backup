@@ -18,3 +18,6 @@ Feature: Ecommerce validations
       | mrinmoy.blr@gmail.com  | Anjali123    |
       | mrinmoy.blr2@gmail.com | Anjali123@12 |
       | mrinmoy.blr3@gmail.com | Anjali123@12 |
+      | mrinmoy.blr3@gmail.com | Anjali123@12 |
+      | mrinmoy.blr3@gmail.com | Anjali123@12 |
+      | mrinmoy.blr3@gmail.com | Anjali123@12 |
