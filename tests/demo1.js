@@ -1,4 +1,4 @@
-var message1 = "Hello";
+var message1 = "Hello123";
 message1 = "bye";
 console.log(message1);
 var age1 = 20;
